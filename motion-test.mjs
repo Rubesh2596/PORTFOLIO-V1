@@ -25,7 +25,7 @@ try {
     await page.waitForFunction(() =>
       document.querySelector(".tag").textContent.includes("React"),
     );
-    assert.notEqual(a, await angle());
+    await page.waitForFunction(previous => getComputedStyle(document.querySelector(".outer")).rotate !== previous, a);
     for (const id of [
       "work",
       "experience",
@@ -59,3 +59,4 @@ try {
 } finally {
   await browser.close();
 }
+
