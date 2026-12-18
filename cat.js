@@ -218,7 +218,7 @@ function place() {
     "translate3d(" +
     (x - width / 2).toFixed(2) +
     "px," +
-    (safeY(y) - (width * 300) / 340).toFixed(2) +
+    ((catching ? y : safeY(y)) - (width * 300) / 340).toFixed(2) +
     "px,0)";
 }
 function state(name) {
@@ -372,26 +372,49 @@ function idle() {
   }
   draw(pic);
 }
+// While scrolling, preserve the cat's position in the document.
+let viewportTop = scrollY,
+  route = null;
 function beginFollow() {
   catching = true;
   lastScroll = clock;
-  travel = null;
-  perch = null;
-  state("walk");
-  pet.dataset.perch = "walking";
+  travel = perch = route = null;
+  pet.dataset.perch = "waiting";
+  state("sit");
+  draw(8);
 }
 function follow(dt) {
-  const old = x;
-  x = limit(x + face * width * dt * 0.00105);
-  if (x === old && dt) {
-    transition();
-    face *= -1;
+  if (!route) {
+    draw(8);
+    const distance = Math.max(-y, y - innerHeight, 0);
+    if (clock - lastScroll < 950 + Math.min(1400, distance * 0.45)) return;
+    const target = destination();
+    // Skip only the invisible part of a long journey between sections.
+    y = clamp(y, -8, innerHeight + width);
+    route = {
+      target,
+      speed: clamp(Math.hypot(target.x - x, target.y - y) / 3.6, 105, 245),
+    };
+    face = target.x < x ? -1 : 1;
+    state("walk");
+    pet.dataset.perch = "returning";
   }
-  stride(Math.abs(x - old));
-  if (clock - lastScroll >= 2450) {
+  const { target, speed } = route;
+  const dx = target.x - x,
+    dy = target.y - y,
+    gap = Math.hypot(dx, dy);
+  const advance = (speed * dt) / 1000;
+  if (gap <= advance) {
+    x = target.x;
+    y = target.y;
     catching = false;
-    leap(destination());
+    route = null;
+    rest(target, "sit", 4500);
+    return;
   }
+  x += (dx * advance) / gap;
+  y += (dy * advance) / gap;
+  stride(advance);
 }
 function animate(t) {
   const dt = clamp(t - last, 0, 48);
@@ -467,6 +490,7 @@ function sync() {
   width = pet.offsetWidth;
   if (!started) {
     started = true;
+    viewportTop = scrollY;
     const [start, end] = lane();
     x = start.x;
     y = start.y;
@@ -487,15 +511,23 @@ toggle.onclick = () => {
   sync();
 };
 call.onclick = () => {
-  catching = false;
+  if (catching) {
+    route = { target: anchor(call) || destination(), speed: 230 };
+    y = clamp(y, -8, innerHeight + width);
+    state("walk");
+    return;
+  }
   leap(anchor(call) || destination());
 };
 addEventListener(
   "scroll",
   () => {
-    if (!started || drag) return;
-    if (!catching) beginFollow();
-    lastScroll = clock;
+    const delta = scrollY - viewportTop;
+    viewportTop = scrollY;
+    if (!started || drag || !delta) return;
+    y -= delta;
+    beginFollow();
+    place();
   },
   { passive: true },
 );
@@ -503,8 +535,7 @@ addEventListener("resize", () => {
   if (!started) return;
   width = pet.offsetWidth;
   x = limit(x);
-  y = safeY(y);
-  if (!drag) beginFollow();
+  if (!drag && !catching) beginFollow();
 });
 document.addEventListener("visibilitychange", sync);
 reduced.addEventListener("change", sync);
@@ -513,4 +544,3 @@ Promise.all([walking.decode(), sheet.decode()]).then(() => {
   ready = true;
   sync();
 });
-
