@@ -214,6 +214,7 @@ function draw(a, b = a, mix = 0) {
   pet.dataset.pose = String(mix < 0.5 ? a : b);
 }
 function place() {
+  if (!catching) stepLine.hidden = true;
   pet.style.transform =
     "translate3d(" +
     (x - width / 2).toFixed(2) +
@@ -255,6 +256,10 @@ function walk(p, next = null) {
 }
 function leap(p) {
   if (!p) return;
+  if (Math.abs(p.y - y) > 210) {
+    staircase(p);
+    return;
+  }
   const dx = p.x - x,
     dist = Math.hypot(dx, p.y - y);
   if (Math.abs(dx) > width * 2.4) {
@@ -376,6 +381,7 @@ function idle() {
 let viewportTop = scrollY,
   route = null;
 function beginFollow() {
+  stepLine.hidden = true;
   catching = true;
   lastScroll = clock;
   travel = perch = route = null;
@@ -383,45 +389,116 @@ function beginFollow() {
   state("sit");
   draw(8);
 }
-function follow(dt) {
+// Use real ledges where possible and bridge empty gaps with small visible steps.
+const stepLine = document.createElement("div");
+stepLine.style.cssText =
+  "position:fixed;pointer-events:none;z-index:18;height:3px;background:#ff7946;border-radius:4px;box-shadow:0 2px 8px #0004;top:0;left:0";
+stepLine.hidden = true;
+document.body.append(stepLine);
+function staircase(target) {
+  y = clamp(y, -8, innerHeight + width);
+  const points = [],
+    ledges = ledgeList();
+  let from = { x, y };
+  const count = Math.max(
+    1,
+    Math.ceil(
+      Math.max(Math.abs(target.y - y) / 180, Math.abs(target.x - x) / 220),
+    ),
+  );
+  for (let i = 1; i < count; i++) {
+    const left = count - i + 1;
+    const idealY = from.y + (target.y - from.y) / left;
+    const idealX = from.x + (target.x - from.x) / left;
+    const dir = Math.sign(target.y - from.y);
+    const options = ledges.filter(
+      (p) =>
+        Math.abs(p.y - idealY) < 58 &&
+        Math.abs(p.x - idealX) < 110 &&
+        (p.y - from.y) * dir > 45 &&
+        (target.y - p.y) * dir > 45 &&
+        Math.abs(p.y - from.y) <= 210 &&
+        Math.abs(p.x - from.x) <= 255 &&
+        Math.abs(target.y - p.y) <= 210 * (left - 1) &&
+        Math.abs(target.x - p.x) <= 255 * (left - 1),
+    );
+    const score = (p) => Math.hypot(p.x - idealX, p.y - idealY);
+    const offset =
+      Math.abs(target.x - from.x) / left < 95
+        ? (i % 2 ? 1 : -1) * width * 0.68
+        : 0;
+    from = options.sort((a, b) => score(a) - score(b))[0] || {
+      x: limit(idealX + offset),
+      y: idealY,
+    };
+    points.push(from);
+  }
+  points.push(target);
+  catching = true;
+  travel = perch = null;
+  route = { points, start: clock };
+  pet.dataset.perch = "returning";
+}
+function follow() {
   if (!route) {
     draw(8);
-    const distance = Math.max(-y, y - innerHeight, 0);
-    if (clock - lastScroll < 950 + Math.min(1400, distance * 0.45)) return;
-    const target = destination();
-    // Skip only the invisible part of a long journey between sections.
-    y = clamp(y, -8, innerHeight + width);
-    route = {
-      target,
-      speed: clamp(Math.hypot(target.x - x, target.y - y) / 3.6, 105, 245),
-    };
-    face = target.x < x ? -1 : 1;
-    state("walk");
-    pet.dataset.perch = "returning";
+    if (
+      clock - lastScroll <
+      950 + Math.min(1400, Math.max(-y, y - innerHeight, 0) * 0.45)
+    )
+      return;
+    const down = y < 0,
+      up = y > innerHeight;
+    const options = ledgeList().filter((p) =>
+      down ? p.y > innerHeight * 0.61 : up && p.y < innerHeight * 0.44,
+    );
+    const target =
+      options.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0] ||
+      destination();
+    staircase(target);
   }
-  const { target, speed } = route;
-  const dx = target.x - x,
-    dy = target.y - y,
-    gap = Math.hypot(dx, dy);
-  const advance = (speed * dt) / 1000;
-  if (gap <= advance) {
-    x = target.x;
-    y = target.y;
-    catching = false;
-    route = null;
-    rest(target, "sit", 4500);
+  if (clock < route.start) {
+    draw(8);
     return;
   }
-  x += (dx * advance) / gap;
-  y += (dy * advance) / gap;
-  stride(advance);
+  const p = route.points[0];
+  if (!route.origin) {
+    route.origin = { x, y };
+    face = p.x < x ? -1 : 1;
+    state("jump");
+  }
+  const a = route.origin;
+  const u = clamp((clock - route.start) / 710, 0, 1);
+  const f = clamp((u - 0.12) / 0.8, 0, 1);
+  x = a.x + (p.x - a.x) * f;
+  y = a.y + (p.y - a.y) * f - 4 * 72 * f * (1 - f);
+  const n = 3 * u;
+  draw(4 + Math.floor(n), 4 + Math.ceil(n), n % 1);
+  const platform = f < 0.45 ? a : p;
+  stepLine.hidden = !!platform.el || (platform === a && !route.bridge);
+  stepLine.style.width = width * 0.72 + "px";
+  stepLine.style.transform =
+    "translate(" + (platform.x - width * 0.36) + "px," + platform.y + "px)";
+  if (u < 1) return;
+  route.points.shift();
+  if (!route.points.length) {
+    catching = false;
+    route = null;
+    rest(p, "sit", 4500);
+    return;
+  }
+  route.bridge = !p.el;
+  route.origin = null;
+  route.start = clock + 330;
+  state("landed");
+  draw(8);
 }
 function animate(t) {
   const dt = clamp(t - last, 0, 48);
   last = t;
   clock += dt;
   if (!drag) {
-    if (catching) follow(dt);
+    if (catching) follow();
     else if (travel) travelFrame();
     else idle();
     place();
@@ -481,6 +558,7 @@ function sync() {
   call.hidden = !active;
   pet.hidden = !ready || !active;
   if (pet.hidden) {
+    stepLine.hidden = true;
     started = false;
     drag = null;
     catching = false;
@@ -512,9 +590,7 @@ toggle.onclick = () => {
 };
 call.onclick = () => {
   if (catching) {
-    route = { target: anchor(call) || destination(), speed: 230 };
-    y = clamp(y, -8, innerHeight + width);
-    state("walk");
+    staircase(anchor(call) || destination());
     return;
   }
   leap(anchor(call) || destination());

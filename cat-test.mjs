@@ -61,12 +61,22 @@ try {
                 const rows = [];
                 while (el.dataset.perch === "returning") {
                   const r = el.getBoundingClientRect();
-                  rows.push([r.x, r.y, el.dataset.pose]);
+                  rows.push([r.x, r.y, el.dataset.pose, el.dataset.state]);
                   await new Promise(requestAnimationFrame);
                 }
                 return rows;
               });
               assert.ok(samples.length > 5);
+              const stops = samples.filter(
+                (a, i) => a[3] === "landed" && samples[i - 1]?.[3] !== "landed",
+              );
+              assert.ok(stops.length >= 1, section + " missing landings");
+              const levels = [samples[0], ...stops, samples.at(-1)];
+              for (let i = 1; i < levels.length; i++)
+                assert.ok(
+                  Math.abs(levels[i][1] - levels[i - 1][1]) < 225,
+                  JSON.stringify(levels),
+                );
               assert.ok(new Set(samples.map((a) => a[2])).size >= 4);
               const end = await pet.boundingBox();
               assert.ok(end.y >= 0 && end.y + end.height <= 851);
