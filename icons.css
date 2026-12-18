@@ -1,0 +1,225 @@
+#skills {
+  background:
+    radial-gradient(ellipse at 93% 20%, #20150f, transparent 48%), #0d0d0d;
+}
+#skills .block {
+  padding: 36px 0;
+}
+#skills .heading {
+  margin-bottom: 22px;
+}
+.categories {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.categories button {
+  border: 1px solid #363535;
+  border-radius: 24px;
+  color: #c6c6c6;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 16px;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.categories button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111;
+}
+.categories button:hover {
+  border-color: var(--accent);
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 9px;
+}
+.tech {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  background: #161616;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  min-height: 86px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #d6d6d6;
+  line-height: 1.25;
+  padding: 9px 3px;
+  transition:
+    background 0.45s,
+    border-color 0.45s,
+    transform 0.45s;
+}
+.tech span {
+  display: grid;
+  place-items: center;
+}
+#skills .tech svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+  stroke: none;
+  transition: transform 0.3s;
+}
+#skills [data-icon="nextjs"] svg {
+  fill: #111;
+  background: #eee;
+  border-radius: 50%;
+  padding: 1px;
+}
+#skills [data-icon="express"] svg {
+  fill: #fafafa;
+}
+.tech:is(:hover, [aria-pressed="true"], :focus-visible) {
+  background: #261b15;
+  border-color: #b0522a;
+  color: white;
+}
+#skills .tech:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+  transform: scale(1.12) rotate(-3deg);
+}
+.skill-info {
+  font-size: 13px;
+  color: #bcbcbc;
+  margin-top: 20px;
+  min-height: 24px;
+}
+.skill-info span {
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .revealed .tech span {
+    animation:
+      arrive 1.05s cubic-bezier(0.22, 0.72, 0.25, 1) var(--delay) backwards,
+      drift 9s ease-in-out var(--phase) infinite;
+  }
+  .revealed .tech[data-icon="react"] svg {
+    animation: turn 50s linear infinite;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.86);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 2px;
+    }
+    50% {
+      translate: 0 -2px;
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .icon-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .icon-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .icon-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tech {
+    min-height: 78px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .categories {
+    gap: 5px;
+  }
+  .categories button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  #skills .tech svg {
+    width: 27px;
+    height: 27px;
+  }
+  .skill-info {
+    position: sticky;
+    bottom: 8px;
+    background: #171717;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #383838;
+    box-shadow: 0 2px 14px #0008;
+    z-index: 1;
+  }
+}
+#skills
+  :is([data-icon="mysql"], [data-icon="kalilinux"], [data-icon="java"])
+  svg {
+  filter: brightness(1.75);
+}
+@media (max-width: 560px) {
+  .icon-grid:not(:has([aria-pressed="true"])) + .skill-info {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skills * {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech {
+    position: relative;
+    isolation: isolate;
+  }
+  .tech:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+      circle 130px at var(--light-x, 50%) var(--light-y, 50%),
+      #ff752d44,
+      transparent 100%
+    );
+    opacity: var(--strength, 0);
+    transition: opacity 0.38s ease-out;
+  }
+  #skills .tech svg {
+    translate: var(--dx, 0px) var(--dy, 0px);
+    transition:
+      translate 0.38s cubic-bezier(0.22, 0.8, 0.25, 1),
+      transform 0.55s cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+  .still #skills .tech svg {
+    translate: none;
+    transform: none;
+  }
+  .still #skills .tech:before {
+    opacity: 0;
+  }
+}

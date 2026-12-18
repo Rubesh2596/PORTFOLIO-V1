@@ -1,0 +1,323 @@
+#work {
+  background:
+    radial-gradient(ellipse at 82% 40%, #211a16, transparent 55%), #0d0d0d;
+}
+#projects {
+  display: grid;
+  grid-template-columns: 43% 53%;
+  gap: 4%;
+  align-items: center;
+}
+#projects summary {
+  gap: 15px;
+  padding: 21px 0;
+}
+#projects summary .idx {
+  display: block;
+  font: 12px monospace;
+  color: #888;
+}
+#projects summary h3 {
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.25;
+  color: #bcbcbc;
+}
+#projects summary b {
+  font: 20px Arial;
+  color: #888;
+}
+#projects details[open] summary b {
+  transform: rotate(45deg);
+  color: var(--tone);
+}
+#projects details[open] .idx,
+#projects summary:hover h3 {
+  color: var(--tone);
+}
+#projects details[open] h3 {
+  color: white;
+}
+#projects details[open] {
+  border-top-color: var(--tone);
+}
+#projects .spec {
+  padding: 0 10px 22px 30px;
+}
+#projects .spec p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #bdbdbd;
+}
+#projects .spec a {
+  margin: 8px 16px 0 0;
+  color: var(--tone);
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.chips span {
+  border: 1px solid #333;
+  border-radius: 5px;
+  font: 11px monospace;
+  color: #ddd;
+  padding: 5px 8px;
+}
+.studio {
+  min-width: 0;
+}
+.scene {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(345px, 32vw, 430px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, #161616);
+  background:
+    radial-gradient(ellipse at 35% 115%, var(--tone), transparent 70%),
+    linear-gradient(
+      145deg,
+      #141414 10%,
+      color-mix(in srgb, var(--tone) 34%, #131313)
+    );
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff10 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(135deg, #000, transparent 85%);
+}
+.scene-top,
+.scene-label {
+  position: absolute;
+  font: 11px monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.scene-top {
+  top: 5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+}
+.scene-label {
+  bottom: 4%;
+  right: 5%;
+  font-size: 10px;
+  text-shadow: 0 1px 5px #0009;
+}
+.window {
+  width: 78%;
+  border-radius: 2.3cqw;
+  background: #141417;
+  border: 1px solid #ffffff38;
+  box-shadow:
+    0 30px 40px -12px #0009,
+    inset 0 2px 3px #ffffff18;
+  transform: perspective(900px) rotateY(-9deg) rotateX(6deg) rotateZ(-3deg);
+  transition: transform 0.55s ease;
+}
+.scene:hover .window {
+  transform: perspective(900px) rotateY(0) rotateX(0) rotateZ(0);
+}
+.chrome {
+  padding: 2.1cqw 3.5cqw;
+  border-bottom: 1px solid #ffffff19;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+.chrome i {
+  width: 1.2cqw;
+  height: 1.2cqw;
+  border-radius: 100%;
+  background: #59595e;
+}
+.chrome i:first-child {
+  background: var(--tone);
+}
+.chrome span {
+  margin-left: auto;
+  font: 1.7cqw monospace;
+  letter-spacing: 0.12em;
+  color: #ccc;
+}
+.mock {
+  height: 43cqw;
+  padding: 3cqw 4cqw;
+  color: #bcbcc4;
+  font-size: 2.2cqw;
+}
+.mock h4 {
+  margin: 0 0 2cqw;
+  font: 600 3.5cqw "Space Grotesk Variable";
+  letter-spacing: -0.04em;
+  color: white;
+}
+.metric,
+.mockrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.metric {
+  background: #ffffff08;
+  padding: 2.25cqw;
+  border-radius: 1.3cqw;
+  margin-bottom: 2cqw;
+}
+.metric strong {
+  display: block;
+  color: white;
+  font: 600 5cqw "Space Grotesk Variable";
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 0.9cqw;
+  width: 32cqw;
+  height: 10cqw;
+}
+.bars i {
+  flex: 1;
+  background: var(--tone);
+  border-radius: 0.35cqw;
+  transform-origin: bottom;
+}
+.bars i:nth-child(even) {
+  opacity: 0.6;
+}
+.mockrow {
+  padding: 1.65cqw 0;
+  border-bottom: 1px solid #ffffff17;
+}
+.mockrow b {
+  color: #eee;
+}
+.folio {
+  padding: 6cqw 1cqw;
+  background: radial-gradient(circle at 78% 50%, #87baff88, transparent 33%);
+}
+.folio h4 {
+  font-size: 10cqw;
+}
+.folio span {
+  color: var(--tone);
+}
+.preview-control,
+.switches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview-control {
+  margin-top: 16px;
+}
+.preview-control > button {
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  border: 1px solid #444;
+  font-size: 20px;
+}
+.preview-control > button:hover {
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.switches {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #202020;
+}
+.switches button {
+  color: #bbb;
+  font-size: 12px;
+  padding: 8px 13px;
+  font-weight: 700;
+}
+.switches [aria-pressed="true"] {
+  background: var(--tone);
+  border-radius: 7px;
+  color: #111;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: stage 0.48s ease-out;
+  }
+  .mock-content {
+    animation: stage 0.35s ease-out;
+  }
+  .bars i {
+    animation: grow 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 40ms)
+      backwards;
+  }
+  @keyframes stage {
+    from {
+      opacity: 0.25;
+      translate: 0 12px;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+@media (max-width: 850px) {
+  #projects {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .studio {
+    grid-row: 1;
+  }
+  .scene {
+    min-height: 0;
+    aspect-ratio: 1.32;
+  }
+  .scene-top,
+  .scene-label {
+    font-size: 9px;
+  }
+  #projects summary {
+    padding: 16px 0;
+    gap: 10px;
+  }
+  #projects .spec {
+    padding-left: 24px;
+  }
+  .switches button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .preview-control > button {
+    width: 34px;
+    height: 34px;
+  }
+  .preview-control {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 390px) {
+  .switches button {
+    padding: 7px 5px;
+    font-size: 10px;
+  }
+  .scene-label {
+    letter-spacing: 0.02em;
+  }
+}

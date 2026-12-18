@@ -1,0 +1,159 @@
+import "./work.css";
+const accents = ["#ff713f", "#76dfbc", "#b89aff", "#91baff"];
+const categories = [
+  "Finance / SaaS",
+  "People / SaaS",
+  "Recruitment / SaaS",
+  "Personal / Web",
+];
+const flows = [
+  ["Overview", "Invoice"],
+  ["Attendance", "Leave requests"],
+  ["Candidates", "Schedule"],
+  ["Home", "Projects"],
+];
+const demos = [
+  [
+    [
+      "Billing overview",
+      "Revenue",
+      "₹84,250",
+      "Paid invoices",
+      "48",
+      "Outstanding",
+      "₹12,400",
+    ],
+    [
+      "Invoice #1048",
+      "Invoice total",
+      "₹18,500",
+      "Design services",
+      "₹12,500",
+      "Development",
+      "₹6,000",
+    ],
+  ],
+  [
+    [
+      "Team attendance",
+      "Present today",
+      "42 / 48",
+      "Working remotely",
+      "04",
+      "On leave",
+      "02",
+    ],
+    [
+      "Leave requests",
+      "Awaiting review",
+      "03",
+      "Annual leave",
+      "2 requests",
+      "Sick leave",
+      "1 request",
+    ],
+  ],
+  [
+    [
+      "Hiring pipeline",
+      "Applications",
+      "128",
+      "Shortlisted",
+      "32",
+      "Interviews",
+      "12",
+    ],
+    [
+      "Interview schedule",
+      "Today",
+      "04 sessions",
+      "Frontend engineer",
+      "10:30 AM",
+      "Product designer",
+      "02:00 PM",
+    ],
+  ],
+];
+const bars = [
+  [28, 46, 40, 55, 36, 58, 82, 64, 73, 60, 92, 84],
+  [80, 83, 96, 72, 88, 80, 82, 98, 88, 86, 95, 90],
+  [96, 84, 68, 63, 54, 41, 49, 35, 22, 31, 20, 16],
+];
+export function gallery(root, projects) {
+  let active = 0,
+    view = 0;
+  root.innerHTML = '<div class="project-list"></div><div class="studio"></div>';
+  const list = root.firstElementChild,
+    studio = root.lastElementChild;
+  list.innerHTML = projects
+    .map(
+      ([title, stack, body], i) =>
+        `<details name="work-project" ${i === 0 ? "open" : ""}><summary><span class="idx">0${i + 1}</span><h3>${title}</h3><b aria-hidden="true">↗</b></summary><div class="spec"><p>${body}</p><div class="chips">${stack
+          .split(" · ")
+          .map((t) => "<span>" + t + "</span>")
+          .join("")}</div></div></details>`,
+    )
+    .join("");
+  const entries = [...list.children];
+  function choose(i) {
+    active = i;
+    view = 0;
+    entries.forEach((entry, j) => (entry.open = i === j));
+    paint();
+  }
+  function paint() {
+    root.style.setProperty("--tone", accents[active]);
+    studio.innerHTML = `<div class="scene"><div class="scene-top"><span>0${active + 1} / 04</span><span>${categories[active]}</span></div><div class="window"><div class="chrome"><i></i><i></i><i></i><span>${["BILLING", "STAFF OS", "INTERVIEWS", "PORTFOLIO"][active]}</span></div><div class="mock"></div></div><div class="scene-label">Concept preview · Sample data</div></div><div class="preview-control"><button aria-label="Previous project">←</button><div class="switches">${flows[active].map((label, i) => '<button aria-pressed="' + (view === i) + '">' + label + "</button>").join("")}</div><button aria-label="Next project">→</button></div>`;
+    const controls = studio.querySelectorAll("button");
+    controls[0].onclick = () => {
+      choose((active + 3) % 4);
+      studio.querySelector("button").focus({ preventScroll: true });
+    };
+    controls[3].onclick = () => {
+      choose((active + 1) % 4);
+      studio
+        .querySelector(".preview-control>button:last-child")
+        .focus({ preventScroll: true });
+    };
+    for (let i = 0; i < 2; i++)
+      controls[i + 1].onclick = () => {
+        view = i;
+        controls[1].setAttribute("aria-pressed", i === 0);
+        controls[2].setAttribute("aria-pressed", i === 1);
+        render();
+      };
+    render();
+  }
+  function render() {
+    let html;
+    if (active === 3)
+      html = view
+        ? "<h4>Things I’ve built</h4>" +
+          projects
+            .slice(0, 3)
+            .map(
+              ([title], i) =>
+                '<div class="mockrow">0' +
+                (i + 1) +
+                "　" +
+                title +
+                "<span>↗</span></div>",
+            )
+            .join("")
+        : '<div class="folio"><span>SOFTWARE DEVELOPER</span><h4>Rubesh S<span>.</span></h4><div>React　/　Tailwind CSS　/　Vite</div></div>';
+    else {
+      const [title, kpi, value, ...rows] = demos[active][view];
+      html = `<h4>${title}</h4><div class="metric"><div>${kpi}<strong>${value}</strong></div><div class="bars">${bars[active].map((v, i) => '<i style="height:' + (view ? 100 - v * 0.75 : v) + "%;--i:" + i + '"></i>').join("")}</div></div>${[0, 2].map((i) => '<div class="mockrow">' + rows[i] + "<b>" + rows[i + 1] + "</b></div>").join("")}`;
+    }
+    studio.querySelector(".mock").innerHTML =
+      '<div class="mock-content" aria-live="polite">' + html + "</div>";
+  }
+  entries.forEach(
+    (entry, i) =>
+      (entry.querySelector("summary").onclick = (e) => {
+        e.preventDefault();
+        if (i !== active) choose(i);
+      }),
+  );
+  choose(0);
+}

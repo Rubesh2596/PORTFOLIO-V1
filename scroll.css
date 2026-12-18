@@ -1,0 +1,15 @@
+html{--bar:69px;scroll-padding-top:var(--bar)}
+body.page-home{overflow-x:clip}
+header{position:sticky;top:0;z-index:20;background:#090909fa}
+.screen{width:100%;display:grid;align-items:center;grid-template-columns:100%;min-height:calc(100svh - var(--bar));border-top:1px solid var(--line)}
+.screen:first-child{border:0}
+.screen:nth-child(even){background-color:#101010}
+.screen .wrap{margin:auto}
+.hero{position:relative}
+.down{position:absolute;bottom:18px;left:0;font:11px monospace;letter-spacing:.09em;text-transform:uppercase;color:#aaa}
+#skills{background:linear-gradient(115deg,#111 65%,#1c110d)}
+#about .facts{margin-bottom:12px}
+#contact .reach{padding-block:56px}
+@media(max-width:720px){html{--bar:61px}.down{position:static;text-align:center;margin-top:14px}.hero{padding:18px 0}.open nav{top:100%}}
+@media(max-height:610px){.down{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

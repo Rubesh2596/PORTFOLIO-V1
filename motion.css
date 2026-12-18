@@ -1,0 +1,176 @@
+.reading {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.field {
+  position: absolute;
+  inset: 6%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff582222, transparent 70%);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #ff682443;
+}
+.ring.inner {
+  inset: 8%;
+  border-style: dashed;
+  border-color: #ffffff26;
+}
+.ring i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 15px 3px #ff602999;
+}
+.inner i {
+  background: white;
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 10px white;
+}
+.motion-toggle {
+  position: absolute;
+  left: 4%;
+  top: 8%;
+  z-index: 1;
+  color: #ccc;
+  background: #101010;
+  border: 1px solid #393939;
+  border-radius: 30px;
+  padding: 7px 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font: 10px monospace;
+}
+.tag {
+  min-height: 20px;
+}
+.tag:after {
+  content: "";
+  display: inline-block;
+  height: 1.1em;
+  width: 2px;
+  background: currentColor;
+  margin-left: -9px;
+}
+
+#experience article:before {
+  transition: scale 0.3s;
+}
+#experience article:hover:before {
+  scale: 1.6;
+}
+#contact {
+  background-size: 125% 150%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outer {
+    animation: spin-ring 13s linear infinite;
+  }
+  .inner {
+    animation: spin-ring 19s linear infinite reverse;
+  }
+  .tag:after {
+    animation: blink 0.85s steps(1) infinite;
+  }
+  .hero .primary svg,
+  .down {
+    animation: cue 1.7s ease-in-out infinite;
+  }
+  nav a[aria-current]:after {
+    animation: underline 0.4s ease-out;
+    transform-origin: left;
+  }
+  #experience article:before {
+    animation: pulse 2.1s ease-out infinite;
+  }
+  #experience article:nth-of-type(2):before {
+    animation-delay: 0.45s;
+  }
+  #experience article:nth-of-type(3):before {
+    animation-delay: 0.9s;
+  }
+
+  #contact {
+    animation: light 6s ease-in-out infinite alternate;
+  }
+  #contact h2 span {
+    display: inline-block;
+    animation: cue 1.7s ease-in-out infinite;
+  }
+}
+@keyframes spin-ring {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes cue {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 5px;
+  }
+}
+@keyframes underline {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 #ff622aaa;
+  }
+  85%,
+  100% {
+    box-shadow: 0 0 0 13px transparent;
+  }
+}
+@keyframes light {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+html.still,
+html.still *,
+html.still *:before,
+html.still *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.still .tag:after {
+  visibility: hidden;
+}
+@media (max-width: 720px) {
+  .motion-toggle {
+    top: 0;
+    left: 0;
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+}
+
