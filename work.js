@@ -150,7 +150,7 @@ export function gallery(root, projects) {
       scene.querySelector(".scene-label").textContent =
         "Breakwater · Desktop demo";
       scene.querySelector(".window").innerHTML = view
-        ? "<ol><li>Choose <b>Single player</b> or <b>Training ground</b>, then Ready up.</li><li>Move with WASD. Shift to sprint, Space to jump and C to crouch.</li><li>Move the mouse to look. Left-click to fire, right-click to aim. R reloads.</li><li>Press V for first or third person. Esc pauses the match.</li></ol>"
+        ? "<ol><li>Choose your explorer and start the journey.</li><li>Move with WASD, sprint with Shift, and jump with Space.</li><li>Press X beside a car or bike to ride. Press M for the map.</li><li>N toggles sound. Press Esc to change volume or switch explorers.</li></ol>"
         : '<img src="./breakwater/preview.jpeg" alt="Third-person gameplay on the South Coast map">';
       return;
     }

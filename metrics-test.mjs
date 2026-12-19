@@ -33,7 +33,7 @@ try {
   await p.click(".launch-game");
   const game = await popup;
   await game
-    .getByRole("button", { name: "Single player", exact: true })
+    .getByRole("button", { name: /Explore the coast/ })
     .waitFor();
   await game.close();
   await p.click("#metrics-choice");
@@ -57,4 +57,5 @@ try {
 } finally {
   await browser.close();
 }
+
 

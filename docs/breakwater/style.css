@@ -200,3 +200,151 @@ main[hidden] {
     margin: 10px 0;
   }
 }
+main {
+  background: linear-gradient(
+    90deg,
+    #071e2bf7 0%,
+    #082234d9 33%,
+    transparent 74%
+  );
+  padding: clamp(25px, 10vh, 140px) 6vw;
+  overflow: auto;
+}
+h1 {
+  font: bold italic clamp(48px, 7vw, 110px)/1.04 Georgia;
+  color: #fff6de;
+  letter-spacing: -0.06em;
+  margin: 14px 0;
+}
+h2 {
+  font: 700 30px Georgia;
+  margin: 20px 0 0;
+}
+main p {
+  color: #d8eced;
+  font: 16px/1.5 Arial;
+  max-width: 400px;
+}
+.roster {
+  display: flex;
+  gap: 7px;
+  max-width: 52vw;
+  margin: 24px 0;
+}
+.roster button {
+  padding: 3px;
+  min-width: 0;
+  width: 82px;
+  display: grid;
+  gap: 7px;
+  border-radius: 14px;
+  background: #102f3e;
+  color: white;
+  text-align: center;
+  font: 700 10px Arial;
+  border: 2px solid #55727a;
+  letter-spacing: 0.04em;
+  padding-bottom: 9px;
+}
+.roster button:is(:hover, [aria-pressed="true"]) {
+  background: #ffd078;
+  border-color: #ffd078;
+  color: #18232d;
+  transform: translateY(-6px);
+}
+.roster img {
+  width: 100%;
+  background: white;
+  border-radius: 9px;
+  display: block;
+}
+.roster button:nth-child(6) img {
+  filter: hue-rotate(160deg);
+}
+.roster button:nth-child(7) img {
+  filter: hue-rotate(255deg);
+}
+.start {
+  background: #ffd078;
+  color: #122932;
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 24px;
+  margin: 6px 0;
+}
+.help,
+.hint {
+  font: 13px/1.8 Arial;
+  color: #c3d9df;
+}
+.quest,
+.map,
+.hint {
+  position: absolute;
+  background: #071e2bde;
+  padding: 14px 18px;
+  border: 1px solid #ffffff38;
+  border-radius: 16px;
+}
+.quest {
+  left: 3vw;
+  top: 4vh;
+  max-width: 52vw;
+  font: 600 15px/1.6 Arial;
+}
+.quest small {
+  font-size: 11px;
+  color: #ffcd75;
+}
+.map {
+  width: 160px;
+  aspect-ratio: 1;
+  top: 4vh;
+  right: 3vw;
+  overflow: hidden;
+  padding: 0;
+  background-image:
+    linear-gradient(#ffffff17 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff17 1px, transparent 1px);
+  background-size: 20% 20%;
+}
+.map.wide {
+  width: min(70vh, 70vw);
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+.map i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-style: normal;
+}
+.hint {
+  bottom: 3vh;
+  left: 3vw;
+  padding: 7px 16px;
+}
+@media (max-width: 729px) {
+  main {
+    padding: 36vh 5vw 12px;
+    background: linear-gradient(transparent 20%, #071e2bec 43%, #071e2b);
+  }
+  .roster {
+    max-width: 90vw;
+    gap: 3px;
+  }
+  .roster button {
+    font-size: 8px;
+  }
+  .map {
+    width: 90px;
+  }
+  h1 {
+    font-size: 37px;
+  }
+  .quest {
+    font-size: 12px;
+  }
+}
+
+.sound{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px}.sound button{color:#ffe4ac;border:1px solid #ffe4ac66;border-radius:20px;font-size:11px;padding:8px 12px}.sound input{accent-color:#ffd078;width:130px;padding:0;background:none}

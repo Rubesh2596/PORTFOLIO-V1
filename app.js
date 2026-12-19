@@ -31,7 +31,7 @@ const projects = [
   [
     "Breakwater",
     "Three.js · TypeScript · WebGL",
-    'I built a third-person shooter with bot patrols, enterable houses and a firing range. Play a five-minute solo match or practise your aim. Use a desktop keyboard and mouse.<br><a href="./breakwater/index.html" target="_blank" rel="noopener">Play Breakwater ↗</a>',
+    'I built Coastbound, an open-world adventure with seven explorers. Drive the coast, collect gears and restore the island radio across five missions. Use a desktop keyboard and mouse.<br><a href="./breakwater/index.html" target="_blank" rel="noopener">Play Breakwater ↗</a>',
   ],
 ];
 import { gallery } from "./work.js";

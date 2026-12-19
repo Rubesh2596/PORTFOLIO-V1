@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node test.mjs && node skills-test.mjs",
     "start": "vite --host 127.0.0.1 --port 4317 --strictPort",
-    "build": "vite build"
+    "build": "vite build",
+    "build:game": "node game-src/build.mjs"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@iconify-json/devicon": "^1.2.93",
     "@iconify-json/lucide": "^1.2.168",
-    "@iconify-json/simple-icons": "^1.2.107"
+    "@iconify-json/simple-icons": "^1.2.107",
+    "esbuild": "^0.28.2"
   }
 }
