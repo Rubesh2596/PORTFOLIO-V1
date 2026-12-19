@@ -23,6 +23,11 @@ const projects = [
     "React · Tailwind CSS · Vite",
     'I designed and deployed my earlier portfolio on Netlify to bring projects, source code and contact details together on one responsive site.<br><a href="https://rubeshdev.netlify.app/">Live site ↗</a><a href="https://github.com/Rubesh2596/DEVELOPER_PORTFOLIO">Source code ↗</a>',
   ],
+  [
+    "Study Focus AI",
+    "JavaScript · Manifest V3 · Transformers.js",
+    'I built a Chrome extension that keeps YouTube lessons visible while blurring distracting thumbnails. A MiniLM model checks titles and channel names on your device. You can adjust strictness or switch to a multilingual model for Tamil and Hindi.<br><a href="https://github.com/Rubesh2596/AI-BASED-EXTENSION">Source &amp; download ↗</a>',
+  ],
 ];
 import { gallery } from "./work.js";
 gallery($("#projects"), projects);

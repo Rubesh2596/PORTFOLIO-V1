@@ -1,16 +1,18 @@
 import "./work.css";
-const accents = ["#ff713f", "#76dfbc", "#b89aff", "#91baff"];
+const accents = ["#ff713f", "#76dfbc", "#b89aff", "#91baff", "#70f3bc"];
 const categories = [
   "Finance / SaaS",
   "People / SaaS",
   "Recruitment / SaaS",
   "Personal / Web",
+  "AI / Chrome extension",
 ];
 const flows = [
   ["Overview", "Invoice"],
   ["Attendance", "Leave requests"],
   ["Candidates", "Schedule"],
   ["Home", "Projects"],
+  ["Watch demo", "Setup guide"],
 ];
 const demos = [
   [
@@ -103,14 +105,14 @@ export function gallery(root, projects) {
   }
   function paint() {
     root.style.setProperty("--tone", accents[active]);
-    studio.innerHTML = `<div class="scene"><div class="scene-top"><span>0${active + 1} / 04</span><span>${categories[active]}</span></div><div class="window"><div class="chrome"><i></i><i></i><i></i><span>${["BILLING", "STAFF OS", "INTERVIEWS", "PORTFOLIO"][active]}</span></div><div class="mock"></div></div><div class="scene-label">Concept preview · Sample data</div></div><div class="preview-control"><button aria-label="Previous project">←</button><div class="switches">${flows[active].map((label, i) => '<button aria-pressed="' + (view === i) + '">' + label + "</button>").join("")}</div><button aria-label="Next project">→</button></div>`;
+    studio.innerHTML = `<div class="scene"><div class="scene-top"><span>0${active + 1} / 0${projects.length}</span><span>${categories[active]}</span></div><div class="window"><div class="chrome"><i></i><i></i><i></i><span>${["BILLING", "STAFF OS", "INTERVIEWS", "PORTFOLIO", "STUDY FOCUS AI"][active]}</span></div><div class="mock"></div></div><div class="scene-label">Concept preview · Sample data</div></div><div class="preview-control"><button aria-label="Previous project">←</button><div class="switches">${flows[active].map((label, i) => '<button aria-pressed="' + (view === i) + '">' + label + "</button>").join("")}</div><button aria-label="Next project">→</button></div>`;
     const controls = studio.querySelectorAll("button");
     controls[0].onclick = () => {
-      choose((active + 3) % 4);
+      choose((active + projects.length - 1) % projects.length);
       studio.querySelector("button").focus({ preventScroll: true });
     };
     controls[3].onclick = () => {
-      choose((active + 1) % 4);
+      choose((active + 1) % projects.length);
       studio
         .querySelector(".preview-control>button:last-child")
         .focus({ preventScroll: true });
@@ -126,6 +128,17 @@ export function gallery(root, projects) {
   }
   function render() {
     let html;
+    if (active === 4) {
+      const scene = studio.querySelector(".scene");
+      scene.classList.add("focus-demo");
+      scene.querySelector(".scene-label").textContent = view
+        ? "Chrome 116+ · Desktop"
+        : "Illustrated walkthrough · 25s";
+      scene.querySelector(".window").innerHTML = view
+        ? '<ol><li>Open <a href="https://github.com/Rubesh2596/AI-BASED-EXTENSION">GitHub ↗</a>, choose <b>Code → Download ZIP</b> and extract it.</li><li>Visit <b>chrome://extensions</b>. Turn on Developer mode and click <b>Load unpacked</b>. Select the folder containing manifest.json.</li><li>Pin Study Focus AI and enable <b>Blur non-study videos</b>. Stay online for the first model download.</li><li>On YouTube, click <b>Study</b> to reveal a video or <b>Not study</b> to blur it. Shift-click for the whole channel.</li></ol>'
+        : '<video controls playsinline preload="metadata" aria-label="Study Focus AI illustrated walkthrough. Select Setup guide for text instructions." src="./study-focus.webm"></video>';
+      return;
+    }
     if (active === 3)
       html = view
         ? "<h4>Things I’ve built</h4>" +

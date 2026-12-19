@@ -28,7 +28,7 @@ try {
     await p.click(".switches button:last-child");
     assert.match(await p.locator(".mock").innerText(), /Leave requests/);
     await p.click('button[aria-label="Previous project"]');
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       await p.locator("summary").nth(i).click();
       assert(
         await p
@@ -36,7 +36,14 @@ try {
           .nth(i)
           .evaluate((d) => d.open),
       );
+      if (i === 4) {
+        const video = p.locator(".focus-demo video");
+        await video.evaluate(v => v.play());
+        await p.waitForFunction(() => document.querySelector(".focus-demo video")?.currentTime > 0.25);
+        assert.ok(await video.evaluate(v => v.videoWidth === 960 && v.videoHeight === 540));
+      }
       await p.click(".switches button:last-child");
+      if (i === 4) assert.equal(await p.locator(".focus-demo li").count(), 4);
       assert.equal(
         await p
           .locator(".switches button:last-child")
@@ -45,6 +52,10 @@ try {
       );
     }
     assert.equal(await p.locator("details[open]").count(), 1);
+    await p.click('button[aria-label="Next project"]');
+    assert.equal(await p.locator("details").first().evaluate(d => d.open), true);
+    await p.click('button[aria-label="Previous project"]');
+    await p.waitForSelector(".focus-demo video");
     for (let name of ["experience", "skills", "about", "contact", "home"]) {
       if (width === 390) await p.click(".menu");
       await p.click('nav a[href="#' + name + '"]');

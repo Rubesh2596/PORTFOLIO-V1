@@ -321,3 +321,36 @@
     letter-spacing: 0.02em;
   }
 }
+
+.focus-demo .window {
+  width: 92%;
+  transform: none;
+  overflow: hidden;
+}
+.focus-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #10121a;
+}
+.focus-demo ol {
+  margin: 0;
+  padding: 16px 14px 16px 34px;
+  color: #ddd;
+  font-size: clamp(12px, 2.55cqw, 14px);
+  line-height: 1.45;
+}
+.focus-demo li + li {
+  margin-top: 7px;
+}
+.focus-demo li::marker,
+.focus-demo a {
+  color: var(--tone);
+}
+.scene.focus-demo {
+  padding-block: 42px;
+  aspect-ratio: auto;
+}
+#projects .spec a {
+  display: inline-block;
+}
