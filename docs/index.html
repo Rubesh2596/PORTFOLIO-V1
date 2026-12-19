@@ -14,6 +14,33 @@
     />
     <script type="module" crossorigin src="./assets/index-Dx5Oey6a.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BQqu9Qj8.css">
+    <style>
+/* The portfolio's decorative, original handwritten mark. */
+.hero figure > .rs-monogram {
+  position: absolute;
+  inset-inline-start: 3%;
+  inset-block-end: 5%;
+  width: clamp(64px, 9vw, 112px);
+  height: auto;
+  color: var(--accent, #ff6029);
+  filter: drop-shadow(0 1px 2px #090909) drop-shadow(0 0 4px #090909);
+  pointer-events: none;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-monogram path {
+    stroke-dasharray: 1;
+    animation: rs-ink-draw 360ms ease-out var(--rs-delay, 160ms) both;
+  }
+  .rs-monogram path:nth-child(2) { --rs-delay: 440ms; animation-duration: 480ms; }
+  .rs-monogram path:nth-child(3) { --rs-delay: 860ms; animation-duration: 560ms; }
+  .rs-monogram path:nth-child(4) { --rs-delay: 1380ms; animation-duration: 310ms; }
+  @keyframes rs-ink-draw {
+    from { stroke-dashoffset: 1.03; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+    </style>
   </head>
   <body class="page-home">
     <header>
@@ -85,6 +112,12 @@
                 fetchpriority="high"
               /><canvas aria-hidden="true"></canvas>
             </div>
+            <svg class="rs-monogram" viewBox="0 0 128 76" width="128" height="76" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" stroke-width="3.5" d="M9 59C14 48 24 27 34 12" />
+              <path pathLength="1" stroke-width="3.5" d="M11 25C24 14 42 7 55 9C68 11 65 20 57 26C48 33 35 35 28 35C36 39 42 48 49 55C56 62 62 62 68 58" />
+              <path pathLength="1" stroke-width="3.5" d="M115 17C119 8 107 9 95 14C84 19 74 28 75 34C76 39 85 39 95 40C108 41 110 47 105 53C98 62 83 67 72 65C67 64 66 61 69 57" />
+              <path pathLength="1" stroke-width="2.2" d="M27 70C49 65 85 63 118 66" />
+            </svg>
             <button id="mode" aria-pressed="false">
               <svg viewBox="0 0 24 24">
                 <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
