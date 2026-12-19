@@ -132,3 +132,97 @@
     bottom: 60px;
   }
 }
+#mochi-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: min(288px, 94vw);
+  max-height: 70vh;
+  overflow: auto;
+  background: #181512;
+  color: #fff;
+  border: 1px solid #584032;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 16px 55px #0009;
+}
+.pet-head,
+.pet-actions,
+#mochi-menu label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.pet-head strong {
+  font-size: 18px;
+}
+.pet-head button {
+  font-size: 20px;
+  padding: 2px 8px;
+}
+.pet-actions {
+  margin: 12px 0 16px;
+}
+.pet-actions button {
+  flex: 1;
+  background: #42281c;
+  justify-content: center;
+  min-height: 38px;
+}
+.pet-actions button:hover {
+  background: #a54019;
+}
+#mochi-menu fieldset {
+  border: 0;
+  border-top: 1px solid #47372f;
+  padding: 6px 0;
+  margin: 0;
+}
+#mochi-menu legend {
+  color: #ff9468;
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-right: 10px;
+}
+#mochi-menu label {
+  font-size: 13px;
+  margin: 7px 0;
+}
+#mochi-menu select {
+  font: inherit;
+  background: #302925;
+  border: 1px solid #59453c;
+  color: white;
+  border-radius: 8px;
+  padding: 7px;
+  width: 125px;
+}
+#mochi-menu output {
+  color: #c7b5ac;
+  font-size: 12px;
+}
+.pet-toy {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 26px;
+  line-height: 1;
+}
+.pet-toy[data-kind="ball"] {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(42deg, #ff9867 0 3px, #f05319 3px 6px);
+  box-shadow:
+    inset -4px -3px 5px #70260088,
+    0 4px 6px #0006;
+}
+@media (max-width: 355px) {
+  .cat-controls button {
+    padding: 5px;
+    font-size: 10px;
+    gap: 3px;
+  }
+}

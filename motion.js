@@ -21,6 +21,59 @@ addEventListener("scroll", scrollProgress, { passive: true });
 addEventListener("resize", scrollProgress);
 scrollProgress();
 
+// Layered curves move independently behind the portrait and introduction.
+const ribbons = document.createElement("div");
+ribbons.className = "ribbons";
+ribbons.setAttribute("aria-hidden", "true");
+for (let layer = 0; layer < 2; layer++) {
+  const paths = Array.from({ length: 9 }, (_, i) => {
+    const start = 185 + i * 5;
+    return (
+      '<path d="M-20 ' +
+      start +
+      " C340 " +
+      (start - 250 + i * 11) +
+      " 510 " +
+      (360 - i * 6) +
+      " 805 " +
+      (170 + i * 4) +
+      " S1240 " +
+      (35 + i * 14) +
+      " 1540 " +
+      (180 - i * 5) +
+      '"/>'
+    );
+  });
+  ribbons.insertAdjacentHTML(
+    "beforeend",
+    '<svg viewBox="0 0 1500 300" preserveAspectRatio="none">' +
+      paths.join("") +
+      "</svg>",
+  );
+}
+hero.before(ribbons);
+const ribbonObserver = new IntersectionObserver(([entry]) =>
+  ribbons.classList.toggle("in-frame", entry.isIntersecting),
+);
+ribbonObserver.observe(ribbons);
+for (const title of document.querySelectorAll(".intro h1")) {
+  const text = title.firstChild;
+  if (text.nodeType !== Node.TEXT_NODE) continue;
+  const words = document.createElement("span");
+  words.className = "title-ink";
+  words.setAttribute("aria-hidden", "true");
+  title.setAttribute("aria-label", title.textContent);
+  for (const char of text.textContent) {
+    if (char === " ") {
+      words.append(" ");
+      continue;
+    }
+    const glyph = document.createElement("i");
+    glyph.textContent = char;
+    words.append(glyph);
+  }
+  text.replaceWith(words);
+}
 const roles = [
   "Full-stack developer",
   "React developer",
@@ -48,6 +101,10 @@ function type() {
 const effects = new Map(),
   shown = new Set();
 const keyframes = {
+  letter: [
+    { opacity: 0, transform: "translateY(.4em) rotate(5deg)" },
+    { opacity: 1, transform: "none" },
+  ],
   up: [
     { opacity: 0, transform: "translateY(36px)" },
     { opacity: 1, transform: "none" },
@@ -78,6 +135,7 @@ add(".intro > *", "up", 105);
 add(".hero figure", "portrait");
 add(".heading", "slide", 0);
 add("#projects details", "card", 105);
+add(".git-chart,.git-count,.git-list","up",90);
 add(".studio", "up", 0);
 add("#experience article", "slide", 130);
 add(".categories,.facts a", "up", 60);
@@ -106,6 +164,9 @@ const observer = new IntersectionObserver(
       shown.add(el);
       const { kind, delay } = effects.get(el);
       play(el, kind, delay);
+      el.querySelectorAll("h1 .title-ink i").forEach((letter, i) =>
+        play(letter, "letter", delay + i * 36),
+      );
     }
   },
   { rootMargin: "-3% 0px -4% 0px" },
@@ -117,9 +178,10 @@ document.querySelectorAll("#projects details").forEach((card) => {
   });
 });
 function configure() {
-  const off = preference.matches || localStorage.reduceMotion === "yes";
+  const choice = localStorage.reduceMotion;
+  const off = choice === "yes" || (preference.matches && choice !== "no");
   root.classList.toggle("still", off);
-  toggle.hidden = preference.matches;
+  toggle.hidden = false;
   toggle.textContent = off ? "▶ Motion" : "Ⅱ Motion";
   toggle.setAttribute(
     "aria-label",

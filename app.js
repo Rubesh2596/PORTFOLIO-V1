@@ -28,6 +28,11 @@ const projects = [
     "JavaScript · Manifest V3 · Transformers.js",
     'I built a Chrome extension that keeps YouTube lessons visible while blurring distracting thumbnails. A MiniLM model checks titles and channel names on your device. You can adjust strictness or switch to a multilingual model for Tamil and Hindi.<br><a href="https://github.com/Rubesh2596/AI-BASED-EXTENSION">Source &amp; download ↗</a>',
   ],
+  [
+    "Breakwater",
+    "Three.js · TypeScript · WebGL",
+    'I built a third-person shooter with bot patrols, enterable houses and a firing range. Play a five-minute solo match or practise your aim. Use a desktop keyboard and mouse.<br><a href="./breakwater/index.html" target="_blank" rel="noopener">Play Breakwater ↗</a>',
+  ],
 ];
 import { gallery } from "./work.js";
 gallery($("#projects"), projects);
@@ -56,6 +61,10 @@ if ($(".hero")) {
     $(".art").style.transform = "translate(" + x * 6 + "px," + y * 4 + "px)";
     if ($(".art").classList.contains("points")) draw?.(x, y);
   };
+  $(".hero").onpointerleave = () => {
+    $(".art").style.transform = "none";
+    if ($(".art").classList.contains("points")) draw?.(0, 0);
+  };
   $("#mode").onclick = async () => {
     const button = $("#mode");
     button.disabled = true;
@@ -63,7 +72,7 @@ if ($(".hero")) {
       if (!draw) {
         await $(".art img").decode();
         const mod = await import("./cloud.js");
-        draw = mod.cloud($(".art img"), $("canvas"));
+        draw = mod.cloud($(".art img"), $(".art canvas"));
       }
       let enabled = $(".art").classList.toggle("points");
       button.setAttribute("aria-pressed", enabled);
@@ -110,3 +119,25 @@ import "./cursor.js";
 import "./trail.js";
 import "./cat.js";
 
+import "./github.js";
+import "./theme.css";
+const themeSwitch = document.querySelector(".theme-switch");
+function setTheme(day) {
+  document.documentElement.dataset.theme = day ? "day" : "night";
+  const label = day ? "Switch to night theme" : "Switch to day theme";
+  themeSwitch.title = label;
+  themeSwitch.setAttribute("aria-label", label);
+}
+setTheme(document.documentElement.dataset.theme === "day");
+themeSwitch.onclick = () => {
+  const day = document.documentElement.dataset.theme !== "day";
+  setTheme(day);
+  try {
+    localStorage.setItem("rubesh.theme", day ? "day" : "night");
+  } catch {}
+};
+addEventListener("storage", (e) => {
+  if (e.key === "rubesh.theme") setTheme(e.newValue === "day");
+});
+
+import {analytics} from "./metrics.js"; analytics();

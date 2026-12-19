@@ -174,3 +174,97 @@ html.still *:after {
   }
 }
 
+#home {
+  position: relative;
+  isolation: isolate;
+}
+.ribbons {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(140px, 32vh, 360px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 35%, #000 80%, transparent);
+}
+#home .ribbons svg {
+  position: absolute;
+  left: -12%;
+  width: 125%;
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.23;
+}
+#home .ribbons svg + svg {
+  opacity: 0.12;
+  top: 8%;
+  scale: -1 1;
+}
+html:not(.still) .ribbons.in-frame svg {
+  will-change: transform;
+  animation: tide 15s 1.6s ease-in-out infinite alternate;
+}
+html:not(.still) .ribbons.in-frame svg + svg {
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+@keyframes tide {
+  from {
+    transform: translate(-6%, 5%) rotate(-3deg);
+  }
+  to {
+    transform: translate(6%, -6%) rotate(3deg);
+  }
+}
+#home h1 .title-ink,
+.heading h2 .title-ink {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.title-ink i {
+  display: inline-block;
+  font: inherit;
+  transform-origin: bottom left;
+}
+html:not(.still) #projects .scene {
+  animation: preview-in 0.58s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes preview-in {
+  from {
+    opacity: 0.3;
+    translate: 0 16px;
+    scale: 0.965;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+html:not(.still) .focus-demo li {
+  animation: guide-in 0.45s ease-out backwards;
+}
+.focus-demo li:nth-child(2) {
+  animation-delay: 80ms !important;
+}
+.focus-demo li:nth-child(3) {
+  animation-delay: 160ms !important;
+}
+.focus-demo li:nth-child(4) {
+  animation-delay: 240ms !important;
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    translate: 10px 0;
+  }
+}
+@media (max-width: 720px) {
+  .ribbons {
+    height: 24vh;
+    opacity: 0.7;
+  }
+}

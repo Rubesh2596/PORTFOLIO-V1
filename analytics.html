@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>
+    Portfolio activity · Rubesh S
+  </title>
+  <style>
+    body {
+      margin: 7vh auto;
+      padding: 0 6%;
+      max-width: 780px;
+      background: #101010;
+      color: #faf6ef;
+      font: 16px/1.5 system-ui;
+    }
+    a,
+    h2 {
+      color: #ff8959;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      letter-spacing: -0.055em;
+      margin: 20px 0;
+    }
+    h2 {
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 30px 0 10px;
+    }
+    div {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #343434;
+    }
+    p {
+      color: #bbb;
+      font-size: 14px;
+    }
+    button {
+      background: #ff7540;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+  <a href="./">← Rubesh S</a>
+  <h1>Portfolio activity</h1>
+  <p>
+    Public totals since tracking started. Visits count tab sessions. First
+    visits count browsers using local storage. Clearing storage can increase the
+    count. Privacy settings, blockers and service outages can reduce it.
+  </p>
+  <button>Refresh</button>
+  <h2>Portfolio</h2>
+  <main></main>
+  <h2>Project clicks</h2>
+  <aside></aside>
+  <p>
+    Project clicks include selections, next and previous navigation, and source
+    links. Game launches and résumé downloads count link clicks. These public
+    counters can be changed by anyone and are approximate.
+  </p>
+  <script type="module">
+    import { total, projects } from "./metrics.js";
+    const refresh = document.querySelector("button");
+    const counters = [
+      "visits",
+      "browsers",
+      "resume-download",
+      "game-launch",
+      ...projects,
+    ].map((key, i) => {
+      const line = document.createElement("div"),
+        value = document.createElement("b");
+      line.textContent = [
+        "Visits",
+        "First visits by browser",
+        "Résumé download clicks",
+        "Game launches",
+        "Billing Management System",
+        "Staff OS",
+        "Interview Management System",
+        "Developer Portfolio",
+        "Study Focus AI",
+        "Breakwater",
+      ][i];
+      line.append(value);
+      document.querySelector(i < 4 ? "main" : "aside").append(line);
+      return async () => {
+        value.textContent = "…";
+        try {
+          value.textContent = await total(key);
+        } catch {
+          value.textContent = "Unavailable";
+        }
+      };
+    });
+    refresh.onclick = async () => {
+      refresh.disabled = true;
+      await Promise.all(counters.map((fn) => fn()));
+      refresh.disabled = false;
+    };
+    refresh.click();
+  </script>
+</html>

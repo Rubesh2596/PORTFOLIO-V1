@@ -354,3 +354,24 @@
 #projects .spec a {
   display: inline-block;
 }
+
+.game-demo img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+}
+.game-demo .launch-game {
+  position: relative;
+  color: #201807;
+  background: #ffc15a;
+  padding: 10px 19px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.game-demo .launch-game:hover {
+  background: white;
+  color: #201807;
+}

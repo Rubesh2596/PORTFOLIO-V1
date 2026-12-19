@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      try {
+        if (localStorage.getItem("rubesh.theme") === "day") document.documentElement.dataset.theme = "day";
+      } catch {}
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Rubesh S — Software Developer</title>
@@ -11,10 +16,11 @@
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ff5e25'/%3E%3Cpath d='M10 33V7h13q14 6 0 15l9 11M10 22h13' stroke='black' stroke-width='5' fill='none'/%3E%3C/svg%3E"
-    />
+    />
     <style>.hero figure>.rs-monogram{width:clamp(64px,9vw,112px);height:auto;color:var(--accent,#ff6029);filter:drop-shadow(0 1px 2px #090909)drop-shadow(0 0 4px #090909);pointer-events:none;z-index:1;position:absolute;inset-block-end:5%;inset-inline-start:calc(1% + 36px)}@media (prefers-reduced-motion:no-preference){.rs-monogram path{stroke-dasharray:1;animation:rs-ink-draw .36s ease-out var(--rs-delay,.16s) both}.rs-monogram path:nth-child(2){--rs-delay:.44s;animation-duration:.48s}.rs-monogram path:nth-child(3){--rs-delay:.86s;animation-duration:.56s}.rs-monogram path:nth-child(4){--rs-delay:1.38s;animation-duration:.31s}@keyframes rs-ink-draw{0%{stroke-dashoffset:1.03px}to{stroke-dashoffset:0}}}</style>
-    <script type="module" crossorigin src="./assets/index-Cqgd8u6Q.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbskILZk.css">
+    <script type="module" crossorigin src="./assets/index-T7O-gIRy.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/metrics-DEeYbkaE.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dywaqq07.css">
   </head>
   <body class="page-home">
     <header>
@@ -29,9 +35,12 @@
         <nav>
           <a href="#home" aria-current="location">Home</a
           ><a href="#work">Work</a><a href="#experience">Experience</a
-          ><a href="#skills">Skills</a><a href="#about">About</a
+          ><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#about">About</a
           ><a href="#contact">Contact</a>
         </nav>
+        <button class="theme-switch" aria-label="Switch to day theme" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+        </button>
         <a class="resume" href="./Rubesh-S.pdf" download
           >Résumé
           <svg viewBox="0 0 24 24">
@@ -163,11 +172,21 @@
           <p class="skill-info" aria-live="polite"></p>
         </div>
       </section>
+      <section class="screen" id="github">
+<div class="wrap block">
+<div class="heading"><h2>GitHub activity<span>.</span></h2><small>04 / Open source</small></div>
+<div class="git-toolbar"><a href="https://github.com/Rubesh2596" target="_blank" rel="noopener">@Rubesh2596 ↗</a><div><output aria-live="polite"></output><button>Refresh</button></div></div>
+<div class="git-grid">
+<div><div class="git-count"><div><b></b>Public repos</div><div><b></b>Stars</div><div><b></b>Forks</div></div>
+<h3>Primary language by repository</h3>
+<div class="git-chart"><div class="git-wheel" aria-hidden="true"></div><ul class="git-key"></ul></div></div>
+<div><h3>Recent pushes</h3><div class="git-list"></div></div>
+</div></div></section>
       <section class="screen" id="about">
         <div class="wrap block">
           <div class="heading">
             <h2>About me<span>.</span></h2>
-            <small>04 / Background</small>
+            <small>05 / Background</small>
           </div>
           <aside class="wrap facts" aria-label="Career highlights">
             <a href="https://github.com/Rubesh2596?tab=repositories"
@@ -214,7 +233,7 @@
       </section>
       <section class="screen" id="contact">
         <div class="wrap reach">
-          <small>05 / Contact</small>
+          <small>06 / Contact</small>
           <h2>Get in touch<span>.</span></h2>
           <p>
             Have a role or project in mind? Send me a brief description of what
@@ -226,9 +245,9 @@
             ><button id="copy">Copy email</button>
           </div>
           <a href="https://github.com/Rubesh2596">GitHub · Rubesh2596 ↗</a>
-        </div>
+        <p class="privacy">This site uses local storage and Abacus for public visit and click counts. Abacus receives your IP address with requests. <button id="metrics-choice">Disable counts</button></p></div>
       </section>
-    </main>
+    </main>
   </body>
 </html>
 

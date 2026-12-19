@@ -1,11 +1,19 @@
 import "./work.css";
-const accents = ["#ff713f", "#76dfbc", "#b89aff", "#91baff", "#70f3bc"];
+const accents = [
+  "#ff713f",
+  "#76dfbc",
+  "#b89aff",
+  "#91baff",
+  "#70f3bc",
+  "#ffc15a",
+];
 const categories = [
   "Finance / SaaS",
   "People / SaaS",
   "Recruitment / SaaS",
   "Personal / Web",
   "AI / Chrome extension",
+  "Game / WebGL",
 ];
 const flows = [
   ["Overview", "Invoice"],
@@ -13,6 +21,7 @@ const flows = [
   ["Candidates", "Schedule"],
   ["Home", "Projects"],
   ["Watch demo", "Setup guide"],
+  ["Gameplay", "Controls"],
 ];
 const demos = [
   [
@@ -105,7 +114,7 @@ export function gallery(root, projects) {
   }
   function paint() {
     root.style.setProperty("--tone", accents[active]);
-    studio.innerHTML = `<div class="scene"><div class="scene-top"><span>0${active + 1} / 0${projects.length}</span><span>${categories[active]}</span></div><div class="window"><div class="chrome"><i></i><i></i><i></i><span>${["BILLING", "STAFF OS", "INTERVIEWS", "PORTFOLIO", "STUDY FOCUS AI"][active]}</span></div><div class="mock"></div></div><div class="scene-label">Concept preview · Sample data</div></div><div class="preview-control"><button aria-label="Previous project">←</button><div class="switches">${flows[active].map((label, i) => '<button aria-pressed="' + (view === i) + '">' + label + "</button>").join("")}</div><button aria-label="Next project">→</button></div>`;
+    studio.innerHTML = `<div class="scene"><div class="scene-top"><span>0${active + 1} / 0${projects.length}</span><span>${categories[active]}</span></div><div class="window"><div class="chrome"><i></i><i></i><i></i><span>${["BILLING", "STAFF OS", "INTERVIEWS", "PORTFOLIO", "STUDY FOCUS AI", "BREAKWATER"][active]}</span></div><div class="mock"></div></div><div class="scene-label">Concept preview · Sample data</div></div><div class="preview-control"><button aria-label="Previous project">←</button><div class="switches">${flows[active].map((label, i) => '<button aria-pressed="' + (view === i) + '">' + label + "</button>").join("")}</div><button aria-label="Next project">→</button></div>`;
     const controls = studio.querySelectorAll("button");
     controls[0].onclick = () => {
       choose((active + projects.length - 1) % projects.length);
@@ -124,10 +133,27 @@ export function gallery(root, projects) {
         controls[2].setAttribute("aria-pressed", i === 1);
         render();
       };
+    if (active === 5)
+      studio
+        .querySelector(".window")
+        .insertAdjacentHTML(
+          "afterend",
+          '<a class="launch-game" href="./breakwater/index.html" target="_blank" rel="noopener">▶ Play Breakwater ↗</a>',
+        );
     render();
   }
   function render() {
     let html;
+    if (active === 5) {
+      const scene = studio.querySelector(".scene");
+      scene.classList.add("focus-demo", "game-demo");
+      scene.querySelector(".scene-label").textContent =
+        "Breakwater · Desktop demo";
+      scene.querySelector(".window").innerHTML = view
+        ? "<ol><li>Choose <b>Single player</b> or <b>Training ground</b>, then Ready up.</li><li>Move with WASD. Shift to sprint, Space to jump and C to crouch.</li><li>Move the mouse to look. Left-click to fire, right-click to aim. R reloads.</li><li>Press V for first or third person. Esc pauses the match.</li></ol>"
+        : '<img src="./breakwater/preview.jpeg" alt="Third-person gameplay on the South Coast map">';
+      return;
+    }
     if (active === 4) {
       const scene = studio.querySelector(".scene");
       scene.classList.add("focus-demo");

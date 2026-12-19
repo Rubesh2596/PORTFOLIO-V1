@@ -381,6 +381,7 @@ function idle() {
 let viewportTop = scrollY,
   route = null;
 function beginFollow() {
+  stopGame();
   stepLine.hidden = true;
   catching = true;
   lastScroll = clock;
@@ -485,6 +486,7 @@ function follow() {
     catching = false;
     route = null;
     rest(p, "sit", 4500);
+    if (pending) interact(pending);
     return;
   }
   route.bridge = !p.el;
@@ -493,12 +495,163 @@ function follow() {
   state("landed");
   draw(8);
 }
+const menuButton = document.createElement("button");
+menuButton.textContent = "Mochi ♥";
+menuButton.setAttribute("aria-controls", "mochi-menu");
+menuButton.setAttribute("aria-expanded", "false");
+const menu = document.createElement("div");
+menu.id = "mochi-menu";
+menu.hidden = true;
+menu.innerHTML = `<div class="pet-head"><strong>Mochi</strong><button aria-label="Close Mochi menu">×</button></div>
+<div class="pet-actions"><button data-game="feed">Feed</button><button data-game="pet">Pet</button><button data-game="ball">Play</button></div>
+<fieldset><legend>Customize</legend>
+<label>Coat<select id="coat"><option>Tabby</option><option>Ginger</option><option>Silver</option><option>Midnight</option></select></label>
+<label>Size<select id="pet-size"><option>Small</option><option selected>Classic</option><option>Large</option></select></label></fieldset>
+<output aria-live="polite">Choose an activity</output>`;
+controls.insertBefore(menuButton, toggle);
+controls.append(menu);
+const message = menu.querySelector("output");
+const toy = document.createElement("div");
+toy.className = "pet-toy";
+toy.hidden = true;
+toy.setAttribute("aria-hidden", "true");
+document.body.append(toy);
+function openMenu(open) {
+  menu.hidden = !open;
+  menuButton.setAttribute("aria-expanded", String(open));
+}
+menuButton.onclick = () => openMenu(menu.hidden);
+menu.querySelector("button").onclick = () => {
+  openMenu(false);
+  menuButton.focus();
+};
+document.addEventListener("pointerdown", (e) => {
+  if (!controls.contains(e.target)) openMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !menu.hidden) {
+    openMenu(false);
+    menuButton.focus();
+  }
+});
+const coat = menu.querySelector("#coat"),
+  size = menu.querySelector("#pet-size");
+function stylePet() {
+  pet.querySelector("canvas").style.filter = [
+    "none",
+    "sepia(.95) saturate(2.6) hue-rotate(-17deg)",
+    "grayscale(1) brightness(1.45)",
+    "grayscale(.85) brightness(.53) contrast(1.25)",
+  ][coat.selectedIndex];
+  pet.style.width = ["76px", "", "clamp(120px, 13vw, 183px)"][
+    size.selectedIndex
+  ];
+  if (started) {
+    width = pet.offsetWidth;
+    x = limit(x);
+    place();
+  }
+}
+try {
+  const settings = JSON.parse(localStorage.getItem("mochi.style"));
+  if (settings)
+    for (const field of [coat, size])
+      if ([...field.options].some((o) => o.value === settings[field.id]))
+        field.value = settings[field.id];
+} catch {}
+stylePet();
+menu.onchange = () => {
+  stylePet();
+  try {
+    localStorage.setItem(
+      "mochi.style",
+      JSON.stringify({ coat: coat.value, "pet-size": size.value }),
+    );
+  } catch {}
+  message.textContent = "Mochi · " + coat.value + " / " + size.value;
+};
+let game = null,
+  pending = null;
+function stopGame() {
+  game = pending = null;
+  toy.hidden = true;
+}
+function interact(kind) {
+  stopGame();
+  if (!started) return;
+  if (y < safeY(0) || y > innerHeight - 5) {
+    pending = kind;
+    message.textContent = "Mochi is on the way…";
+    staircase({ x: limit(innerWidth * 0.35), y: safeY(innerHeight * 0.48) });
+    return;
+  }
+  catching = false;
+  travel = route = perch = null;
+  if (kind === "pet") {
+    message.textContent = "Prrrr… ♥";
+    petCat();
+    return;
+  }
+  const feed = kind === "feed";
+  face = x < innerWidth / 2 ? 1 : -1;
+  game = {
+    kind,
+    start: clock,
+    origin: x,
+    target: limit(x + face * Math.min(innerWidth * 0.4, width * 2.4)),
+  };
+  toy.hidden = false;
+  toy.dataset.kind = kind;
+  toy.textContent = feed ? "🐟" : "";
+  message.textContent = feed ? "Snack time!" : "Catch the ball!";
+  state(feed ? "feed" : "chase");
+}
+function gameFrame() {
+  const { kind, start, origin, target } = game;
+  const elapsed = clock - start;
+  let tx = x + face * width * 0.27,
+    ty = y - 10;
+  if (kind === "feed") {
+    const seq = [15, 10, 11, 10, 11, 10, 8],
+      i = Math.min(6, Math.floor(elapsed / 330));
+    draw(seq[i], seq[Math.min(6, i + 1)], (elapsed % 330) / 330);
+    toy.style.transform =
+      "translate(-50%,-50%) scale(" + Math.max(0, 1 - elapsed / 2100) + ")";
+  } else {
+    const u = Math.min(1, elapsed / 1950),
+      v = Math.min(1, elapsed / 2350);
+    const old = x;
+    x = origin + (target - origin) * v;
+    stride(Math.abs(x - old));
+    tx = origin + (target - origin) * u + face * width * 0.28;
+    ty -= Math.abs(Math.sin(u * Math.PI * 4)) * 62 * (1 - u);
+    toy.style.transform =
+      "translate(-50%,-50%) rotate(" + elapsed * face * 0.4 + "deg)";
+  }
+  toy.style.left = tx + "px";
+  toy.style.top = ty + "px";
+  if (elapsed >= (kind === "feed" ? 2150 : 2350)) {
+    stopGame();
+    message.textContent = kind === "feed" ? "Full and happy ♥" : "Caught it!";
+    petCat();
+  }
+}
+menu.querySelectorAll("[data-game]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      openMenu(false);
+      menuButton.focus({ preventScroll: true });
+      interact(b.dataset.game);
+    }),
+);
+
 function animate(t) {
   const dt = clamp(t - last, 0, 48);
   last = t;
   clock += dt;
   if (!drag) {
-    if (catching) follow();
+    if (game) gameFrame();
+    else if (catching) follow();
     else if (travel) travelFrame();
     else idle();
     place();
@@ -516,6 +669,7 @@ function petCat() {
 }
 pet.onpointerdown = (e) => {
   if (e.button !== 0) return;
+  stopGame();
   pet.setPointerCapture(e.pointerId);
   travel = null;
   catching = false;
@@ -542,7 +696,7 @@ pet.onlostpointercapture = (e) => {
   leap(ledgeList().sort((a, b) => dist(a) - dist(b))[0] || destination());
 };
 pet.onclick = (e) => {
-  if (!e.detail) petCat();
+  if (!e.detail) interact("pet");
 };
 
 function sync() {
@@ -555,9 +709,12 @@ function sync() {
       : "Play cat";
   toggle.setAttribute("aria-checked", String(active));
   toggle.setAttribute("aria-label", active ? "Turn cat off" : "Play cat");
+  menuButton.hidden = !active;
   call.hidden = !active;
   pet.hidden = !ready || !active;
   if (pet.hidden) {
+    stopGame();
+    openMenu(false);
     stepLine.hidden = true;
     started = false;
     drag = null;
@@ -589,6 +746,8 @@ toggle.onclick = () => {
   sync();
 };
 call.onclick = () => {
+  stopGame();
+  openMenu(false);
   if (catching) {
     staircase(anchor(call) || destination());
     return;

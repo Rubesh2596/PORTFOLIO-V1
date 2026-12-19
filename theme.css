@@ -1,0 +1,260 @@
+html {
+  color-scheme: dark;
+}
+.theme-switch {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  flex: none;
+  margin-left: auto;
+  border: 1px solid #484848;
+  border-radius: 8px;
+  color: #ffab67;
+}
+.theme-switch:hover {
+  background: #372218;
+  border-color: #ff8244;
+}
+.theme-switch + .cursor-box {
+  margin-left: 8px;
+}
+.theme-switch .moon,
+html[data-theme="day"] .theme-switch .sun {
+  display: none;
+}
+html[data-theme="day"] .theme-switch .moon {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .theme-switch svg {
+    transition: rotate 0.45s ease;
+  }
+  html[data-theme="day"]:not(.still) .theme-switch svg {
+    rotate: -25deg;
+  }
+}
+@media (max-width: 1050px) {
+  header .bar nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 721px) and (max-width: 850px) {
+  header .wrap.bar {
+    width: 96%;
+  }
+  header .bar nav {
+    gap: 9px;
+    font-size: 11px;
+  }
+  .bar .resume {
+    padding: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .theme-switch {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 370px) {
+  .bar .resume {
+    padding: 8px;
+    margin-right: 8px;
+    gap: 4px;
+  }
+  .bar .resume svg {
+    display: none;
+  }
+}
+html[data-theme="day"] {
+  color-scheme: light;
+  --accent: #b83b0c;
+  --line: #dbd4ca;
+  --paper: #fffdf8;
+  --ink: #221f1c;
+  --muted: #59524e;
+  background: var(--paper);
+  color: var(--ink);
+  & header,
+  & header nav {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  & .screen {
+    background: #fffdf8;
+  }
+  & :is(#home, #github, #contact) {
+    background:
+      radial-gradient(ellipse at 85% 60%, #ffe4cd, transparent 54%),
+      var(--paper);
+  }
+  & :is(#work, #skills, #about) {
+    background: #f6f2eb;
+  }
+  &
+    :is(
+      .theme-switch,
+      .cursor-launch,
+      .resume,
+      .motion-toggle,
+      #mode,
+      .mail button,
+      .preview-control > button,
+      .categories button,
+      .switches,
+      .chips span,
+      .git-toolbar button
+    ) {
+    border-color: #cfc5ba;
+    background: #fffdf9;
+    color: var(--ink);
+  }
+  &
+    :is(
+      .theme-switch,
+      .cursor-launch,
+      .resume,
+      .motion-toggle,
+      #mode,
+      .mail button,
+      .preview-control > button,
+      .categories button,
+      .git-toolbar button
+    ):hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  &
+    :is(
+      .intro p,
+      .stackline,
+      .down,
+      .actions span,
+      article p,
+      time,
+      .skill-info,
+      .facts a,
+      .facts span,
+      .bio p,
+      .certs li,
+      .certs time,
+      .reach p,
+      .git-count > div,
+      .git-toolbar output,
+      .git-key li,
+      .git-list span:not(:first-child, :last-child)
+    ) {
+    color: var(--muted);
+  }
+  & :is(.facts b, .git-count b, .git-key b) {
+    color: var(--ink);
+  }
+  & .hero figure {
+    isolation: isolate;
+    background: transparent;
+  }
+  & .hero .art {
+    mix-blend-mode: normal;
+    clip-path: circle(45% at 50% 50%);
+    mask-image: none;
+    background: #101010;
+  }
+  & .hero .rs-monogram {
+    color: #ff753b;
+    filter: drop-shadow(0 1px 2px #351300);
+  }
+  & :is(.motion-toggle, #mode) {
+    z-index: 2;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  & .primary,
+  & .categories button[aria-pressed="true"],
+  & .switches button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  & #projects summary :is(.idx, h3, b),
+  & #projects .spec p,
+  & .switches button {
+    color: var(--muted);
+  }
+  & #projects details[open] summary h3,
+  & #projects .spec a,
+  & #projects summary:hover h3,
+  & #projects details[open] summary .idx {
+    color: var(--accent);
+  }
+  & #projects details[open] {
+    border-color: var(--accent);
+  }
+  & .scene,
+  & #cursor-options {
+    color: white;
+    color-scheme: dark;
+  }
+  & #experience article,
+  & .git-grid,
+  & .git-list a {
+    border-color: var(--line);
+  }
+  & #experience article:before {
+    box-shadow: 0 0 0 5px #f7dece;
+  }
+  & .tech {
+    background: white;
+    color: var(--ink);
+    border-color: #ded6cb;
+  }
+  & .tech:is(:hover, [aria-pressed="true"], :focus-visible) {
+    background: #ffe9d9;
+    border-color: var(--accent);
+  }
+  & .tech span {
+    background: #202123;
+    border-radius: 10px;
+    padding: 5px;
+  }
+  & .cat-controls,
+  & #mochi-menu {
+    background: #fffaf3;
+    border-color: #cabeaf;
+    color: var(--ink);
+    box-shadow: 0 6px 22px #4a250e18;
+  }
+  & .cat-controls button,
+  & #mochi-menu :is(legend, output) {
+    color: #90350e;
+  }
+  & .cat-controls button:hover,
+  & .cat-controls .cat-option,
+  & #mochi-menu select,
+  & .pet-actions button {
+    background: #f6e5d6;
+    border-color: #dac4ae;
+    color: var(--ink);
+  }
+  & #mochi-menu fieldset {
+    border-color: var(--line);
+  }
+  & #mochi-menu button:hover {
+    background: #ffd2b4;
+  }
+}
+html[data-theme="day"] #experience time {
+  color: var(--muted);
+}
+html[data-theme="day"] .hero figure > .rs-monogram {
+  inset-inline-start: 22%;
+  inset-block-end: 12%;
+  filter: drop-shadow(0 1px 2px #27110c);
+}
+html[data-theme="day"] .categories button[aria-pressed="true"]:hover {
+  color: white;
+}
+
+#contact .privacy{font-size:12px;margin-top:32px;max-width:510px}#metrics-choice{text-decoration:underline;color:var(--accent)}
